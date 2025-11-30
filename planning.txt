@@ -1,0 +1,42 @@
+voting application
+What?
+a Functionality where user can give vote to a given set of candidates
+
+Models?
+Routes?
+
+voting app Functionality
+
+1. user sign in
+2. see the list of candidates
+3. vote one of the candidate, after which same user can't vote again
+4. a route which shows list of candidate and sorted live count
+5. user data must contain unique id proof: like adhaar card
+6. there should be only one admin who can maintain candidates and can not vote
+7. user can change their password
+8. user can login only with adhaar card no. and password
+9. admin can't vote at all
+
+-----------------------------------------------------------------------------------------
+
+Routes
+
+user authentification:
+    /signup: POST = Create a new user account.
+    /login: POST = log in to an existing account. [adhaar card no. + password]
+
+voting:
+   /candidates: GET = Get the list of candidates
+   /votes/:candidateId: POST = vote for a specific candidate
+
+Vote Count:
+   /vote/counts: GET = Get the list of candidates sorted by their votes
+
+User Profiles:
+   /profile: GET = Get the user's profile information
+   /profile/password: PUT = Change the user's password
+
+Admin Candidate Management:
+   /candidates: POST = Create a new candidate
+   /candidates/:candidateId: PUT = Updated an existing candidate
+   /candidates/:candidateId: DELETE = Delete a candidate from the list
